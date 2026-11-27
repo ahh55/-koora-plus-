@@ -1,177 +1,577 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
 <title>KOORA PLUS</title>
+
 <style>
-:root{--bg:#080d18;--panel:#111c2d;--line:#263852;--txt:#f4f7fc;--muted:#9aabc1;--green:#28dc91}
+:root{
+ --bg:#080d18;
+ --panel:#111c2d;
+ --line:#263852;
+ --txt:#f4f7fc;
+ --muted:#9aabc1;
+ --green:#28dc91;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+body{
+ margin:0;background:var(--bg);color:var(--txt);
+ font-family:Tahoma,Arial,sans-serif
+}
 .wrap{width:min(1100px,93%);margin:auto}
-header{border-bottom:1px solid var(--line);background:#0a101d;position:sticky;top:0;z-index:5}
-nav{height:65px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-weight:900;font-size:23px}.logo b{color:var(--green)}
-nav a{color:var(--muted);text-decoration:none;margin-right:12px;font-size:13px}
-.hero{margin:25px 0;padding:28px;border-radius:18px;background:linear-gradient(115deg,#124337,#14233b);border:1px solid #27594b}
-.hero h1{font-size:clamp(26px,5vw,40px)}
-.hero p{color:#c2d0df;line-height:1.8}
-h2{font-size:20px;margin:28px 0 14px}
-.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}
-button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:10px 16px;border-radius:10px;white-space:nowrap}
-button.active{background:var(--green);color:#062016;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
-.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:16px;gap:8px}
-.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;font-weight:bold}
+header{
+ border-bottom:1px solid var(--line);
+ background:#0a101df2;position:sticky;top:0;z-index:10
+}
+nav{
+ min-height:68px;display:flex;align-items:center;
+ justify-content:space-between;gap:12px
+}
+.logo{font-weight:900;font-size:23px}
+.logo b{color:var(--green)}
+nav a{color:var(--muted);text-decoration:none;margin-right:16px;font-size:14px}
+.hero{
+ margin:25px 0;padding:27px;border-radius:20px;
+ background:linear-gradient(115deg,#124337,#14233b);
+ border:1px solid #27594b
+}
+.hero h1{margin:8px 0;font-size:clamp(27px,5vw,40px)}
+.hero p{color:#c2d0df;line-height:1.8;margin-bottom:0}
+h2{font-size:20px;margin:27px 0 14px}
+h3{font-size:17px;margin:0}
+button,select{
+ cursor:pointer;border:1px solid var(--line);
+ background:var(--panel);color:var(--txt);
+ padding:11px 15px;border-radius:10px;font-family:inherit
+}
+button.active{
+ background:var(--green);color:#062016;
+ border-color:var(--green);font-weight:bold
+}
+button:hover{border-color:var(--green)}
+.tabs,.league-tabs{
+ display:flex;gap:8px;overflow-x:auto;
+ margin:12px 0 16px;padding-bottom:4px
+}
+.grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px
+}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:15px;padding:16px
+}
+.meta{
+ display:flex;justify-content:space-between;gap:8px;
+ color:var(--muted);font-size:12px;margin-bottom:17px
+}
+.teams{
+ display:grid;grid-template-columns:1fr auto 1fr;
+ gap:8px;align-items:center;text-align:center;font-weight:bold
+}
 .team img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 7px}
-.score{font-size:21px}.status{color:var(--green);font-size:12px;text-align:center;margin-top:14px}
-.table{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-table{border-collapse:collapse;width:100%;min-width:450px;text-align:center}
-td,th{padding:12px;border-bottom:1px solid var(--line)}
+.score{font-size:22px;white-space:nowrap}
+.status{
+ color:var(--green);font-size:12px;
+ text-align:center;margin-top:15px
+}
+.league-group{
+ margin:18px 0 25px;padding:15px;
+ border:1px solid var(--line);border-radius:16px;
+ background:#0c1524
+}
+.league-heading{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin-bottom:14px
+}
+.league-heading button{font-weight:bold}
+.count{font-size:12px;color:var(--muted)}
+.league-tools{
+ display:flex;gap:10px;flex-wrap:wrap;margin:14px 0
+}
+.league-tools select{flex:1;min-width:190px}
+.table{
+ overflow:auto;border:1px solid var(--line);
+ border-radius:14px;background:var(--panel)
+}
+table{
+ border-collapse:collapse;width:100%;
+ min-width:520px;text-align:center;font-size:13px
+}
+td,th{padding:12px 9px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:normal}
-.muted{color:var(--muted);font-size:13px}
-.note{margin:18px 0;padding:12px;border:1px solid #67552b;background:#2c2518;color:#f5d994;border-radius:12px;font-size:13px;line-height:1.8}
+tbody tr:last-child td{border-bottom:0}
+.club{
+ display:flex;align-items:center;justify-content:flex-start;
+ gap:8px;text-align:right;white-space:nowrap
+}
+.club img{width:24px;height:24px;object-fit:contain}
+.section-panel{
+ margin:25px 0;padding:17px;
+ border:1px solid var(--line);border-radius:16px;
+ background:#0c1524
+}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px;line-height:1.8}
+.message{
+ margin:16px 0;padding:12px;border:1px solid var(--line);
+ background:var(--panel);border-radius:12px;
+ color:var(--muted);font-size:13px;line-height:1.8
+}
 footer{padding:25px 0;color:var(--muted);font-size:12px}
-@media(max-width:700px){nav .links{display:none}.grid{grid-template-columns:1fr}.hero{padding:20px}}
+@media(max-width:700px){
+ nav .links{display:none}
+ .grid{grid-template-columns:1fr}
+ .hero{padding:21px}
+ .league-group{padding:11px}
+ .league-heading{align-items:flex-start}
+}
 </style>
 </head>
+
 <body>
-<header><div class="wrap"><nav>
-<div class="logo">KOORA <b>PLUS</b></div>
-<div class="links"><a href="#matches">المباريات</a><a href="#standings">الترتيب</a><a href="#scorers">الهدافون</a></div>
-</nav></div></header>
+<header>
+ <div class="wrap">
+  <nav>
+   <div class="logo">KOORA <b>PLUS</b></div>
+   <div class="links">
+    <a href="#matches">المباريات</a>
+    <a href="#leagueArea">الدوريات</a>
+    <a href="#about">عن الموقع</a>
+   </div>
+  </nav>
+ </div>
+</header>
 
 <main class="wrap">
+
 <section class="hero">
-<div style="color:var(--green);font-weight:bold">منصة كرة القدم العربية</div>
-<h1>كل كرة القدم بمكان واحد ⚽</h1>
-<p>تابع جميع مباريات اليوم والنتائج وترتيب الدوري الإنجليزي وقائمة الهدافين.</p>
+ <div style="color:var(--green);font-weight:bold">منصة كرة القدم العربية</div>
+ <h1>KOORA PLUS ⚽</h1>
+ <p>تابع مباريات اليوم ونتائج البطولات وترتيب الفرق وهدافي الدوريات من مكان واحد.</p>
 </section>
 
 <section id="matches">
-<h2>جميع مباريات كرة القدم</h2>
-<div class="tabs" id="tabs">
-<button class="active" data-day="today">اليوم</button>
-<button data-day="tomorrow">غداً</button>
-<button data-day="live">مباشر</button>
+ <h2>مباريات كرة القدم</h2>
+
+ <div class="tabs" id="dayTabs">
+  <button class="active" data-day="today">اليوم</button>
+  <button data-day="tomorrow">غداً</button>
+  <button data-day="live">مباشر</button>
+ </div>
+
+ <div id="matchesGrid">
+  <div class="card muted">جارٍ تحميل المباريات...</div>
+ </div>
+</section>
+
+<section id="leagueArea" class="section-panel hidden">
+ <h2 id="leagueTitle">الدوري</h2>
+
+ <div class="league-tabs" id="leagueTabs">
+  <button class="active" data-section="matches">المباريات</button>
+  <button data-section="standings">الترتيب</button>
+  <button data-section="scorers">الهدافون</button>
+ </div>
+
+ <div id="leagueMatches">
+  <div class="muted">اختر قسماً لعرض البيانات.</div>
+ </div>
+
+ <div id="leagueStandings" class="hidden">
+  <div class="muted">جارٍ تحميل الترتيب...</div>
+ </div>
+
+ <div id="leagueScorers" class="hidden">
+  <div class="muted">جارٍ تحميل الهدافين...</div>
+ </div>
+</section>
+
+<div id="message" class="message">
+ يتم عرض البطولات والبيانات المتاحة من مزود البيانات الرياضي.
 </div>
-<div id="matchesGrid" class="grid"><div class="card muted">جارٍ تحميل المباريات...</div></div>
+
+<section id="about">
+ <h2>عن KOORA PLUS</h2>
+ <p class="muted">
+  موقع رياضي مستقل لمتابعة المباريات والنتائج وترتيب الدوريات والهدافين.
+  قد تختلف تغطية البيانات حسب البطولة ومصدر البيانات.
+ </p>
 </section>
 
-<section id="standings">
-<h2>ترتيب الدوري الإنجليزي</h2>
-<div class="table"><table>
-<thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فارق الأهداف</th><th>النقاط</th></tr></thead>
-<tbody id="tableBody"><tr><td colspan="5">جارٍ تحميل الترتيب...</td></tr></tbody>
-</table></div>
-</section>
-
-<section id="scorers">
-<h2>هدافو الدوري الإنجليزي</h2>
-<div class="table"><table>
-<thead><tr><th>#</th><th>اللاعب</th><th>الفريق</th><th>الأهداف</th></tr></thead>
-<tbody id="scorersBody"><tr><td colspan="4">جارٍ تحميل الهدافين...</td></tr></tbody>
-</table></div>
-</section>
-
-<div class="note" id="message">البيانات تُجلب تلقائياً من مصدر إحصائيات كرة القدم.</div>
 </main>
-<footer><div class="wrap">© KOORA PLUS</div></footer>
+
+<footer>
+ <div class="wrap">© KOORA PLUS</div>
+</footer>
 
 <script>
 const API_BASE = "https://koora-api.almarha44.workers.dev";
-const $ = s => document.querySelector(s);
+
+const $ = selector => document.querySelector(selector);
+
+const competitions = [
+ {code:"PL",name:"الدوري الإنجليزي الممتاز"},
+ {code:"PD",name:"الدوري الإسباني"},
+ {code:"BL1",name:"الدوري الألماني"},
+ {code:"SA",name:"الدوري الإيطالي"},
+ {code:"FL1",name:"الدوري الفرنسي"},
+ {code:"DED",name:"الدوري الهولندي"},
+ {code:"PPL",name:"الدوري البرتغالي"},
+ {code:"ELC",name:"دوري البطولة الإنجليزية"},
+ {code:"BSA",name:"الدوري البرازيلي"},
+ {code:"CLI",name:"كأس ليبرتادوريس"}
+];
+
+let currentDay = "today";
+let currentCompetition = null;
+let currentLeagueMatches = [];
+let leagueDataLoaded = false;
 
 function dateBaghdad(offset=0){
- const parts=new Intl.DateTimeFormat('en-GB',{
-  timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'
- }).formatToParts(new Date(Date.now()+offset*86400000));
- const p={};parts.forEach(x=>p[x.type]=x.value);
- return `${p.year}-${p.month}-${p.day}`;
+ const parts = new Intl.DateTimeFormat("en-GB",{
+  timeZone:"Asia/Baghdad",
+  year:"numeric",month:"2-digit",day:"2-digit"
+ }).formatToParts(new Date());
+
+ const p={};
+ parts.forEach(x=>p[x.type]=x.value);
+
+ const d=new Date(Date.UTC(
+  Number(p.year),Number(p.month)-1,Number(p.day)+offset
+ ));
+
+ return d.toISOString().slice(0,10);
 }
-function esc(s){
- return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function esc(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
 }
-function timeText(d){
- return new Intl.DateTimeFormat('ar-IQ',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Baghdad'}).format(new Date(d));
+
+function timeText(date){
+ if(!date)return "";
+ return new Intl.DateTimeFormat("ar-IQ",{
+  hour:"2-digit",minute:"2-digit",
+  timeZone:"Asia/Baghdad"
+ }).format(new Date(date));
 }
+
 async function getData(path){
- const r=await fetch(API_BASE+path);
- if(!r.ok)throw Error('HTTP '+r.status);
- return r.json();
+ const response=await fetch(API_BASE+path);
+ if(!response.ok)throw new Error("HTTP "+response.status);
+ return response.json();
 }
-async function loadMatches(mode='today'){
- const box=$('#matchesGrid');
+
+function competitionInfo(match){
+ const code=match.competition?.code;
+ return competitions.find(c=>c.code===code) || {
+  code:code || "",
+  name:match.competition?.name || "بطولة أخرى"
+ };
+}
+
+function matchCard(match){
+ const home=match.homeTeam || {};
+ const away=match.awayTeam || {};
+ const score=match.score || {};
+
+ const homeScore=score.fullTime?.home ?? score.halfTime?.home;
+ const awayScore=score.fullTime?.away ?? score.halfTime?.away;
+
+ const status=match.status || "";
+ const live=["IN_PLAY","PAUSED","LIVE"].includes(status);
+
+ return `
+ <article class="card">
+  <div class="meta">
+   <span>${esc(match.competition?.name || "بطولة")}</span>
+   <span>${esc(status)}</span>
+  </div>
+
+  <div class="teams">
+   <div class="team">
+    ${home.crest
+     ? `<img src="${esc(home.crest)}" alt="">`
+     : `<div style="font-size:27px">⚽</div>`}
+    ${esc(home.name)}
+   </div>
+
+   <div class="score">${homeScore ?? "–"} : ${awayScore ?? "–"}</div>
+
+   <div class="team">
+    ${away.crest
+     ? `<img src="${esc(away.crest)}" alt="">`
+     : `<div style="font-size:27px">⚽</div>`}
+    ${esc(away.name)}
+   </div>
+  </div>
+
+  <div class="status">
+   ${live ? "● مباشر" : timeText(match.utcDate)}
+  </div>
+ </article>`;
+}
+
+async function loadMatches(mode="today"){
+ currentDay=mode;
+ currentCompetition=null;
+ $("#leagueArea").classList.add("hidden");
+
+ const box=$("#matchesGrid");
  box.innerHTML='<div class="card muted">جارٍ تحميل المباريات...</div>';
+
  try{
-  let query='';
-  if(mode==='live')query='&status=IN_PLAY';
-  else{
-   const day=mode==='tomorrow'?dateBaghdad(1):dateBaghdad(0);
-   query=`&dateFrom=${day}&dateTo=${day}`;
+  let path="/matches?competition=ALL";
+
+  if(mode==="live"){
+   path+="&status=IN_PLAY";
+  }else{
+   const date=dateBaghdad(mode==="tomorrow"?1:0);
+   path+="&date="+encodeURIComponent(date);
   }
-  const data=await getData('/matches?competition=ALL'+query);
-  const list=data.matches||[];
+
+  const data=await getData(path);
+
+  const list=(data.matches || []).filter(match=>
+   match.homeTeam?.name && match.awayTeam?.name
+  );
+
   if(!list.length){
    box.innerHTML='<div class="card muted">لا توجد مباريات متاحة لهذا الاختيار حالياً.</div>';
    return;
   }
-  box.innerHTML=list.slice(0,100).map(m=>{
-   const home=m.homeTeam||{},away=m.awayTeam||{},score=m.score||{};
-   const h=score.fullTime?.home??score.halfTime?.home;
-   const a=score.fullTime?.away??score.halfTime?.away;
-   return `<article class="card">
-    <div class="meta"><span>${esc(m.competition?.name||'الدوري')}</span><span>${esc(m.status||'')}</span></div>
-    <div class="teams">
-     <div class="team">${home.crest?`<img src="${esc(home.crest)}" alt="">`:'⚽'}${esc(home.name)}</div>
-     <div class="score">${h??'–'} : ${a??'–'}</div>
-     <div class="team">${away.crest?`<img src="${esc(away.crest)}" alt="">`:'⚽'}${esc(away.name)}</div>
+
+  const groups=new Map();
+
+  list.forEach(match=>{
+   const info=competitionInfo(match);
+   const key=info.code || info.name;
+
+   if(!groups.has(key)){
+    groups.set(key,{info,matches:[]});
+   }
+
+   groups.get(key).matches.push(match);
+  });
+
+  box.innerHTML=[...groups.values()].map(group=>`
+   <section class="league-group">
+    <div class="league-heading">
+     <button onclick="openLeague('${esc(group.info.code)}','${esc(group.info.name)}')">
+      ${esc(group.info.name)} ←
+     </button>
+     <span class="count">${group.matches.length} مباراة</span>
     </div>
-    <div class="status">${timeText(m.utcDate)}</div>
-   </article>`;
-  }).join('');
- }catch(e){
+    <div class="grid">
+     ${group.matches.map(matchCard).join("")}
+    </div>
+   </section>
+  `).join("");
+
+  if(currentCompetition){
+   currentLeagueMatches=list.filter(m=>
+    m.competition?.code===currentCompetition.code
+   );
+  }
+
+ }catch(error){
+  console.error(error);
   box.innerHTML='<div class="card muted">تعذر تحميل المباريات. حاول مرة أخرى.</div>';
+  $("#message").textContent="تعذر الاتصال بمصدر المباريات. تحقق من رابط الخادم.";
  }
 }
+
+function openLeague(code,name){
+ const found=competitions.find(c=>c.code===code);
+
+ currentCompetition=found || {code,name};
+ currentLeagueMatches=[];
+
+ $("#leagueTitle").textContent=name;
+ $("#leagueArea").classList.remove("hidden");
+
+ currentLeagueMatches=window.allMatches || [];
+
+ $("#leagueMatches").innerHTML='<div class="muted">جارٍ تحميل مباريات الدوري...</div>';
+ $("#leagueStandings").innerHTML='<div class="muted">جارٍ تحميل الترتيب...</div>';
+ $("#leagueScorers").innerHTML='<div class="muted">جارٍ تحميل الهدافين...</div>';
+
+ showLeagueSection("matches");
+
+ loadLeagueMatches();
+ loadStandings();
+ loadScorers();
+
+ $("#leagueArea").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+async function loadLeagueMatches(){
+ const box=$("#leagueMatches");
+
+ try{
+  let path="/matches?competition="+encodeURIComponent(currentCompetition.code);
+
+  if(currentDay==="live"){
+   path+="&status=IN_PLAY";
+  }else{
+   path+="&date="+encodeURIComponent(
+    dateBaghdad(currentDay==="tomorrow"?1:0)
+   );
+  }
+
+  const data=await getData(path);
+  const list=(data.matches || []).filter(m=>
+   m.homeTeam?.name && m.awayTeam?.name
+  );
+
+  if(!list.length){
+   box.innerHTML='<div class="muted">لا توجد مباريات لهذا الدوري في هذا اليوم.</div>';
+   return;
+  }
+
+  box.innerHTML='<div class="grid">'+list.map(matchCard).join("")+'</div>';
+
+ }catch(error){
+  console.error(error);
+  box.innerHTML='<div class="muted">تعذر تحميل مباريات هذا الدوري.</div>';
+ }
+}
+
 async function loadStandings(){
- const body=$('#tableBody');
+ const box=$("#leagueStandings");
+
  try{
-  const data=await getData('/standings?competition=PL');
-  const rows=data.standings?.[0]?.table||[];
-  if(!rows.length)throw Error('No table');
-  body.innerHTML=rows.map(t=>`<tr>
-   <td>${t.position}</td><td>${esc(t.team?.name)}</td>
-   <td>${t.playedGames}</td><td>${t.goalDifference}</td><td><b>${t.points}</b></td>
-  </tr>`).join('');
- }catch(e){body.innerHTML='<tr><td colspan="5">تعذر تحميل الترتيب حالياً.</td></tr>';}
+  const data=await getData(
+   "/standings?competition="+encodeURIComponent(currentCompetition.code)
+  );
+
+  const standings=data.standings || [];
+  const table=standings.find(s=>s.type==="TOTAL")?.table
+   || standings[0]?.table
+   || [];
+
+  if(!table.length){
+   box.innerHTML='<div class="muted">جدول الترتيب غير متاح لهذه البطولة حالياً.</div>';
+   return;
+  }
+
+  box.innerHTML=`
+   <h3 style="margin-bottom:13px">ترتيب ${esc(currentCompetition.name)}</h3>
+   <div class="table">
+    <table>
+     <thead>
+      <tr>
+       <th>#</th><th>الفريق</th><th>لعب</th>
+       <th>فاز</th><th>تعادل</th><th>خسر</th>
+       <th>فرق الأهداف</th><th>النقاط</th>
+      </tr>
+     </thead>
+     <tbody>
+      ${table.map(team=>`
+       <tr>
+        <td>${team.position ?? "–"}</td>
+        <td>
+         <div class="club">
+          ${team.team?.crest
+           ? `<img src="${esc(team.team.crest)}" alt="">`
+           : ""}
+          ${esc(team.team?.name || "فريق")}
+         </div>
+        </td>
+        <td>${team.playedGames ?? 0}</td>
+        <td>${team.won ?? 0}</td>
+        <td>${team.draw ?? 0}</td>
+        <td>${team.lost ?? 0}</td>
+        <td>${team.goalDifference ?? 0}</td>
+        <td><strong>${team.points ?? 0}</strong></td>
+       </tr>
+      `).join("")}
+     </tbody>
+    </table>
+   </div>`;
+ }catch(error){
+  console.error(error);
+  box.innerHTML='<div class="muted">ترتيب هذه البطولة غير متاح أو غير مشمول في صلاحية مصدر البيانات.</div>';
+ }
 }
+
 async function loadScorers(){
- const body=$('#scorersBody');
+ const box=$("#leagueScorers");
+
  try{
-  const data=await getData('/scorers?competition=PL');
-  const rows=data.scorers||[];
-  if(!rows.length)throw Error('No scorers');
-  body.innerHTML=rows.map((s,i)=>`<tr>
-   <td>${i+1}</td><td>${esc(s.player?.name)}</td>
-   <td>${esc(s.team?.name)}</td><td><b>${s.goals??0}</b></td>
-  </tr>`).join('');
- }catch(e){body.innerHTML='<tr><td colspan="4">تعذر تحميل الهدافين حالياً.</td></tr>';}
+  const data=await getData(
+   "/scorers?competition="+encodeURIComponent(currentCompetition.code)
+  );
+
+  const scorers=data.scorers || [];
+
+  if(!scorers.length){
+   box.innerHTML='<div class="muted">قائمة الهدافين غير متاحة لهذه البطولة حالياً.</div>';
+   return;
+  }
+
+  box.innerHTML=`
+   <h3 style="margin-bottom:13px">هدافو ${esc(currentCompetition.name)}</h3>
+   <div class="table">
+    <table>
+     <thead>
+      <tr><th>#</th><th>اللاعب</th><th>الفريق</th><th>الأهداف</th><th>التمريرات الحاسمة</th></tr>
+     </thead>
+     <tbody>
+      ${scorers.map((item,index)=>`
+       <tr>
+        <td>${index+1}</td>
+        <td><strong>${esc(item.player?.name || "لاعب")}</strong></td>
+        <td>${esc(item.team?.name || "–")}</td>
+        <td><strong>${item.goals ?? 0}</strong></td>
+        <td>${item.assists ?? "–"}</td>
+       </tr>
+      `).join("")}
+     </tbody>
+    </table>
+   </div>`;
+ }catch(error){
+  console.error(error);
+  box.innerHTML='<div class="muted">قائمة الهدافين غير متاحة أو غير مشمولة في صلاحية مصدر البيانات.</div>';
+ }
 }
-document.querySelectorAll('#tabs button').forEach(b=>{
- b.addEventListener('click',()=>{
-  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  loadMatches(b.dataset.day);
+
+function showLeagueSection(section){
+ ["matches","standings","scorers"].forEach(name=>{
+  $("#league"+name.charAt(0).toUpperCase()+name.slice(1))
+   .classList.toggle("hidden",name!==section);
+ });
+
+ document.querySelectorAll("#leagueTabs button").forEach(button=>{
+  button.classList.toggle(
+   "active",button.dataset.section===section
+  );
+ });
+}
+
+document.querySelectorAll("#dayTabs button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll("#dayTabs button").forEach(b=>
+   b.classList.remove("active")
+  );
+  button.classList.add("active");
+  loadMatches(button.dataset.day);
  });
 });
-loadMatches();
-loadStandings();
-loadScorers();
+
+document.querySelectorAll("#leagueTabs button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  showLeagueSection(button.dataset.section);
+ });
+});
+
+loadMatches("today");
 </script>
 </body>
 </html>
-
