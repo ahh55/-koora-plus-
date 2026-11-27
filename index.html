@@ -24,7 +24,7 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color
 button.active{background:var(--green);color:#062016;font-weight:bold}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
-.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:16px}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:16px;gap:8px}
 .teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;font-weight:bold}
 .team img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 7px}
 .score{font-size:21px}.status{color:var(--green);font-size:12px;text-align:center;margin-top:14px}
@@ -48,11 +48,11 @@ footer{padding:25px 0;color:var(--muted);font-size:12px}
 <section class="hero">
 <div style="color:var(--green);font-weight:bold">منصة كرة القدم العربية</div>
 <h1>كل كرة القدم بمكان واحد ⚽</h1>
-<p>تابع المباريات والنتائج وترتيب الدوري الإنجليزي وقائمة الهدافين.</p>
+<p>تابع جميع مباريات اليوم والنتائج وترتيب الدوري الإنجليزي وقائمة الهدافين.</p>
 </section>
 
 <section id="matches">
-<h2>مباريات كرة القدم</h2>
+<h2>جميع مباريات كرة القدم</h2>
 <div class="tabs" id="tabs">
 <button class="active" data-day="today">اليوم</button>
 <button data-day="tomorrow">غداً</button>
@@ -113,13 +113,13 @@ async function loadMatches(mode='today'){
    const day=mode==='tomorrow'?dateBaghdad(1):dateBaghdad(0);
    query=`&dateFrom=${day}&dateTo=${day}`;
   }
-  const data=await getData('/matches?competition=PL'+query);
+  const data=await getData('/matches?competition=ALL'+query);
   const list=data.matches||[];
   if(!list.length){
    box.innerHTML='<div class="card muted">لا توجد مباريات متاحة لهذا الاختيار حالياً.</div>';
    return;
   }
-  box.innerHTML=list.slice(0,30).map(m=>{
+  box.innerHTML=list.slice(0,100).map(m=>{
    const home=m.homeTeam||{},away=m.awayTeam||{},score=m.score||{};
    const h=score.fullTime?.home??score.halfTime?.home;
    const a=score.fullTime?.away??score.halfTime?.away;
@@ -174,3 +174,4 @@ loadScorers();
 </script>
 </body>
 </html>
+
